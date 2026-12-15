@@ -1,0 +1,66 @@
+/* 시설 이용 동의서 — style.css
+   VOICE: 관공서 서식처럼 단정하고 공식적인 톤
+   COLOUR and TYPE: 흰 종이, 먹색 #222, 강조 주황 #c8792a, Noto Sans KR
+   LAYOUT: 중앙 A4 용지 한 장 */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap");
+
+:root{color-scheme:light;--ink:#222;--line:#cfcfcf;--head:#f1f1f1;--accent:#c8792a;--desk:#e9e9e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:13px/1.5 "Noto Sans KR",sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 상단 입력바 */
+.bar{position:sticky;top:0;z-index:5;background:#2b2b2b;color:#fff;padding:12px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.bar label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#ddd;flex:1 1 220px;max-width:340px}
+.bar input{font:16px "Noto Sans KR",sans-serif;padding:9px 11px;border-radius:6px;border:1px solid #555;background:#fff;color:#222;min-height:44px}
+.bar input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.bar .tip{font-size:13px;color:#bbb;flex:1 1 220px}
+
+/* 아파트 이름·시설명 자리 (값은 HTML의 <main> 줄에서 지정) */
+.apt::before{content:var(--apt,"○○아파트")}
+.fac::before{content:var(--fac,"커뮤니티 시설")}
+
+/* A4 용지 */
+.paper{width:210mm;max-width:100%;min-height:297mm;margin:24px auto;background:#fff;padding:14mm 15mm 12mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.org{color:var(--accent);font-weight:700;font-size:13px}
+.paper h1{margin:2px 0 10px;font-size:27px;font-weight:800;line-height:1.15;padding-bottom:9px;border-bottom:2px solid var(--ink)}
+.note{font-size:11px;color:#777;margin:0 0 10px}
+.paper table{width:100%;border-collapse:collapse}
+.info td,.info th{border:1px solid var(--line);padding:7px 10px;font-size:12px;height:32px}
+.info th{background:var(--head);width:15%;font-weight:700;letter-spacing:.3em;text-align:center}
+.info td{color:#aaa}
+.intro{font-size:12.5px;margin:12px 0 14px}
+.sec{display:flex;align-items:stretch;margin:16px 0 8px;background:var(--head)}
+.sec b{background:#333;color:#fff;width:36px;display:grid;place-items:center;font-size:15px}
+.sec span{padding:6px 12px;font-weight:700;font-size:15px}
+.sec small{font-weight:400;color:#888;font-size:11px;margin-left:4px}
+.rules{display:grid;grid-template-columns:1fr 1fr;font-size:11.5px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.rules>div{padding:7px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.rules strong{margin-right:4px}
+.kv th,.kv td{border:1px solid var(--line);padding:6px 10px;font-size:11.5px;text-align:left}
+.kv th{background:var(--head);width:22%;font-weight:700}
+.sub{font-size:10.5px;color:#888;margin:4px 0 0}
+.ask{text-align:right;font-weight:700;font-size:12px;margin:8px 0 0}
+.ask i{font-style:normal;font-weight:400;margin-left:14px}
+.box{display:inline-block;width:11px;height:11px;border:1px solid #555;vertical-align:-1px;margin-right:4px}
+.guard-text{font-size:11.5px;margin:4px 0 6px}
+.guard td,.guard th{border:1px solid var(--line);padding:7px 10px;font-size:11.5px;height:32px}
+.guard th{background:var(--head);width:18%}
+.guard th.rel{width:12%}
+.foot{text-align:center;margin-top:20px;font-size:12.5px}
+.foot p{margin:0 0 12px;font-weight:700}
+.sign{width:300px;margin:16px 0 0 auto;display:grid;grid-template-columns:auto 1fr;gap:20px 18px;align-items:end;font-weight:700;font-size:13px}
+.sign .ln{border-bottom:1px solid #555;text-align:right;font-weight:400;color:#aaa;font-size:10px;padding-bottom:2px}
+.to{text-align:center;font-weight:800;font-size:15px;margin-top:26px}
+
+/* 모바일 */
+@media(max-width:600px){.paper{padding:18px 14px;margin:0}.rules{grid-template-columns:1fr}.paper h1{font-size:23px}.sign{width:100%}}
+
+/* 인쇄 */
+@media print{
+  .bar{display:none}
+  body{background:#fff}
+  .paper{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}
+  @page{size:A4;margin:12mm 13mm}
+}

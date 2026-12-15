@@ -8,8 +8,13 @@
 </head>
 <body>
 
-<!-- ▼ 아파트 이름·시설명은 여기 한 줄만 바꾸세요 (따옴표 " " 는 지우지 마세요) -->
-<main class="paper" style='--apt:"검단금호어울림센트럴"; --fac:"커뮤니티 시설";'>
+<div class="bar">
+  <label>아파트 이름<input id="apt" value="검단금호어울림센트럴" autocomplete="off"></label>
+  <label>시설명 (비우면 "커뮤니티 시설")<input id="fac" placeholder="예: 피트니스센터, 독서실" autocomplete="off"></label>
+  <span class="tip">입력하면 아래 서식에 바로 반영됩니다. 인쇄는 Ctrl+P (A4, 여백 기본).</span>
+</div>
+
+<main class="paper" id="paper" style='--apt:"검단금호어울림센트럴"; --fac:"커뮤니티 시설";'>
   <div class="org"><span class="apt"></span></div>
   <h1>시설 이용 동의서</h1>
   <p class="note">※ 본 동의서는 안면인식 출입 시스템 등록을 위해 작성하며, 각 항목을 확인한 후 해당 칸에 V 표시해 주십시오.</p>
@@ -63,5 +68,20 @@
   <div class="to"><span class="apt"></span> 관리사무소장 귀하</div>
 </main>
 
+<script>
+(function(){
+  var apt=document.getElementById('apt'),fac=document.getElementById('fac'),paper=document.getElementById('paper');
+  var K='facility-consent-v1';
+  try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s){apt.value=s.apt||apt.value;fac.value=s.fac||''}}catch(e){}
+  function q(t){return '"'+t.replace(/\\/g,'\\\\').replace(/"/g,'\\"')+'"'}
+  function render(){
+    var a=apt.value.trim()||'○○아파트',f=fac.value.trim()||'커뮤니티 시설';
+    paper.style.setProperty('--apt',q(a));paper.style.setProperty('--fac',q(f));
+    document.title=f==='커뮤니티 시설'?'시설 이용 동의서':f+' 이용 동의서';
+    try{localStorage.setItem(K,JSON.stringify({apt:apt.value,fac:fac.value}))}catch(e){}
+  }
+  apt.addEventListener('input',render);fac.addEventListener('input',render);render();
+})();
+</script>
 </body>
 </html>

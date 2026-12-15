@@ -21,6 +21,9 @@ body{margin:0;background:var(--desk);color:var(--ink);font:13px/1.5 "Noto Sans K
 .apt::before{content:var(--apt,"○○아파트")}
 .fac::before{content:var(--fac,"커뮤니티 시설")}
 
+/* 서식 글자 선택(드래그 복사) 막기 */
+.paper{-webkit-user-select:none;user-select:none}
+
 /* A4 용지 */
 .paper{width:210mm;max-width:100%;min-height:297mm;margin:24px auto;background:#fff;padding:14mm 15mm 12mm;box-shadow:0 2px 14px rgba(0,0,0,.12)}
 .org{color:var(--accent);font-weight:700;font-size:13px}
@@ -62,5 +65,14 @@ body{margin:0;background:var(--desk);color:var(--ink);font:13px/1.5 "Noto Sans K
   .bar{display:none}
   body{background:#fff}
   .paper{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}
-  @page{size:A4;margin:12mm 13mm}
+  @page{size:A4;margin:10mm 12mm}
+  .note{margin-bottom:8px}
+  .info td,.info th,.guard td,.guard th{height:28px;padding:5px 10px}
+  .intro{margin:8px 0 10px}
+  .sec{margin:11px 0 6px}
+  .ask{margin-top:5px}
+  .foot{margin-top:12px}
+  .foot p{margin-bottom:8px}
+  .sign{margin-top:10px;gap:14px 18px}
+  .to{margin-top:16px}
 }
